@@ -50,6 +50,10 @@
   <div id="toast" class="toast"></div>
 <script>
 let state={patients:[],appointments:[],sessions:[],revenues:[],expenses:[],specialists:[{id:"sp1",name:"الأخصائي الأول"}]};
+try{
+ let savedState=JSON.parse(localStorage.getItem("motioncare_state")||"null");
+ if(savedState&&typeof savedState==="object")state=savedState;
+}catch(e){}
 let current=null, page="home";
 const accounts={
  reception:{password:"0617",name:"موظف الاستقبال"},
@@ -63,7 +67,13 @@ async function syncServer(){
  try{let r=await fetch("/api/state",{cache:"no-store"}),j=await r.json();if(j.ok){state=j.data;render()}}catch(e){toast("التخزين المشترك غير متصل")}
 }
 async function save(message="تم الحفظ بنجاح"){
- try{await fetch("/api/state",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(state)});toast(message)}catch(e){toast("تعذر الحفظ على السيرفر")}
+ try{
+   let r=await fetch("/api/state",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(state)});
+   if(r.ok){toast(message)}else throw new Error("static");
+ }catch(e){
+   localStorage.setItem("motioncare_state",JSON.stringify(state));
+   toast("تم الحفظ على هذا الجهاز");
+ }
  render();
 }
 function login(){
