@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MotionCare — عيادة دكتور بلال</title>
+  <style>
+    :root{--navy:#12304a;--blue:#218eae;--mint:#e6f7f4;--bg:#f4f8fa;--text:#183247;--muted:#718292;--line:#dfe9ee}
+    *{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial;background:var(--bg);color:var(--text)}
+    button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:flex;min-height:100vh}
+    .side{width:230px;background:var(--navy);color:#fff;padding:20px 12px}.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 25px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#10b9aa,#2872e8);display:grid;place-items:center;font-weight:bold;font-size:24px}
+    .brand b{font-size:18px}.brand small{display:block;color:#b6d0dc;margin-top:4px}.nav button{width:100%;text-align:right;border:0;background:none;color:#c8d9e3;padding:12px;border-radius:10px;margin:3px 0}.nav button.active,.nav button:hover{background:#1e4a65;color:#fff}.nav span{display:inline-block;width:25px}
+    .main{flex:1;padding:26px;max-width:1450px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.top h1{margin:0 0 6px}.top p{margin:0;color:var(--muted);font-size:13px}.user{display:flex;align-items:center;gap:9px}.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#ccefe9;color:#147e82;font-weight:bold}
+    .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}.card,.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px;box-shadow:0 8px 22px #1f425a0b}.card small{color:var(--muted)}.num{display:block;font-size:27px;font-weight:bold;margin-top:12px}
+    .grid{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}.panel{margin-bottom:18px}.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.panel h2{font-size:17px;margin:0}.btn{border:0;border-radius:9px;background:var(--blue);color:#fff;padding:9px 12px}.btn.gray{background:#eef4f6;color:var(--text)}.btn.red{background:#fae8e8;color:#c94b4b}.tag{border-radius:7px;background:#e5f6f3;color:#168779;padding:6px 8px;font-size:11px}.row{display:flex;gap:11px;align-items:center;padding:12px 0;border-bottom:1px solid #edf2f4}.row:last-child{border:0}.grow{flex:1}.row small{display:block;color:var(--muted);margin-top:4px}.empty{text-align:center;color:var(--muted);padding:22px}
+    .form{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.form label{font-size:12px;color:var(--muted)}.form input,.form select,.form textarea{display:block;width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;margin-top:5px;background:#fff}.form textarea{min-height:70px}.full{grid-column:1/-1}.table{width:100%;border-collapse:collapse;font-size:12px}.table th,.table td{text-align:right;padding:10px 7px;border-bottom:1px solid #edf2f4}.table th{color:var(--muted)}
+    .notice{background:#eef9f7;border-radius:10px;padding:12px;font-size:12px;line-height:1.8}.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.quick button{border:1px solid var(--line);border-radius:11px;padding:14px;background:#f8fbfc;color:var(--text);text-align:right}.quick b{display:block;margin-top:7px}
+    #lock{position:fixed;inset:0;background:linear-gradient(135deg,#12304a,#218eae);display:flex;align-items:center;justify-content:center;z-index:99;padding:20px}.login{background:#fff;border-radius:18px;padding:28px;width:min(380px,100%);text-align:center}.login h2{margin:12px 0 5px}.login p{color:var(--muted);font-size:12px}.login input,.login select{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;margin-top:9px;text-align:center}.login button{width:100%;margin-top:12px;padding:12px}.toast{position:fixed;bottom:20px;left:20px;background:#183247;color:#fff;padding:12px 16px;border-radius:9px;display:none}.hidden{display:none!important}
+    @media(max-width:850px){.side{width:72px}.brand div:not(.logo),.nav button em{display:none}.nav button{text-align:center}.main{padding:16px 10px}.cards{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.form{grid-template-columns:1fr}.full{grid-column:auto}}
+  </style>
+</head>
+<body>
+  <div id="lock">
+    <div class="login">
+      <div class="logo" style="margin:auto">M</div>
+      <h2>MotionCare</h2><p>عيادة دكتور بلال — تسجيل الدخول</p>
+      <input id="username" placeholder="اسم المستخدم" autocomplete="username">
+      <input id="password" type="password" placeholder="كلمة المرور" autocomplete="current-password">
+      <select id="role"><option value="reception">الاستقبال</option><option value="specialist">الأخصائي</option><option value="admin">الإدارة</option></select>
+      <button class="btn" onclick="login()">دخول</button>
+      <div id="loginError" style="color:#c94b4b;font-size:12px;margin-top:8px"></div>
+    </div>
+  </div>
+  <div class="app">
+    <aside class="side"><div class="brand"><div class="logo">M</div><div><b>MotionCare</b><small>عيادة دكتور بلال</small></div></div>
+      <nav class="nav">
+        <button class="active" data-page="home"><span>⌂</span><em>الرئيسية</em></button>
+        <button data-page="patients"><span>👥</span><em>المرضى</em></button>
+        <button data-page="appointments"><span>▣</span><em>المواعيد</em></button>
+        <button data-page="sessions"><span>✚</span><em>الجلسات</em></button>
+        <button data-page="revenue" class="finance"><span>↗</span><em>الإيرادات</em></button>
+        <button data-page="expenses" class="adminOnly"><span>↘</span><em>المصروفات</em></button>
+      </nav>
+    </aside>
+    <main class="main">
+      <header class="top"><div><h1 id="title">الرئيسية</h1><p id="subtitle">نظام العيادة المشترك</p></div><div class="user"><div><b id="currentName">مستخدم</b><small id="currentRole"></small></div><div class="avatar" id="avatar">م</div></div></header>
+      <div id="content"></div>
+    </main>
+  </div>
+  <div id="toast" class="toast"></div>
+<script>
+let state={patients:[],appointments:[],sessions:[],revenues:[],expenses:[],specialists:[{id:"sp1",name:"الأخصائي الأول"}]};
+let current=null, page="home";
+const accounts={
+ reception:{password:"0617",name:"موظف الاستقبال"},
+ specialist:{password:"0617",name:"الأخصائي"},
+ admin:{password:"0617",name:"مدير العيادة"}
+};
+const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"})[m]);
+const today=()=>new Date().toISOString().slice(0,10);
+function toast(t){let x=document.querySelector("#toast");x.textContent=t;x.style.display="block";setTimeout(()=>x.style.display="none",2200)}
+async function syncServer(){
+ try{let r=await fetch("/api/state",{cache:"no-store"}),j=await r.json();if(j.ok){state=j.data;render()}}catch(e){toast("التخزين المشترك غير متصل")}
+}
+async function save(message="تم الحفظ بنجاح"){
+ try{await fetch("/api/state",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(state)});toast(message)}catch(e){toast("تعذر الحفظ على السيرفر")}
+ render();
+}
+function login(){
+ let u=document.querySelector("#username").value.trim(),p=document.querySelector("#password").value,r=document.querySelector("#role").value;
+ if(p!==accounts[r].password)return document.querySelector("#loginError").textContent="اسم المستخدم أو كلمة المرور غير صحيحة";
+ current={username:u||r,name:u||accounts[r].name,role:r};
+ sessionStorage.setItem("motioncare-user",JSON.stringify(current));
+ document.querySelector("#lock").classList.add("hidden");
+ document.querySelector("#currentName").textContent=current.name;
+ document.querySelector("#currentRole").textContent=r==="admin"?" — إدارة":r==="specialist"?" — أخصائي":" — استقبال";
+ document.querySelector("#avatar").textContent=r==="admin"?"إ":r==="specialist"?"خ":"ر";
+ document.querySelectorAll(".adminOnly").forEach(x=>x.classList.toggle("hidden",r!=="admin"));
+ document.querySelectorAll(".finance").forEach(x=>x.classList.toggle("hidden",r==="specialist"));
+ render();
+}
+function cards(){return `<section class="cards">
+ <div class="card"><small>إجمالي المرضى</small><span class="num">${state.patients.length}</span></div>
+ <div class="card"><small>مواعيد اليوم</small><span class="num">${state.appointments.filter(x=>x.date===today()).length}</span></div>
+ <div class="card"><small>الجلسات المسجلة</small><span class="num">${state.sessions.length}</span></div>
+ <div class="card"><small>إجمالي الإيرادات</small><span class="num">${state.revenues.reduce((n,x)=>n+Number(x.amount||0),0).toLocaleString("ar-EG")} ج.م</span></div></section>`}
+function home(){
+ document.querySelector("#title").textContent="أهلاً بك في MotionCare";
+ document.querySelector("#subtitle").textContent="ملخص العيادة — البيانات مشتركة بين المستخدمين";
+ let apps=state.appointments.filter(x=>x.date===today()).sort((a,b)=>String(a.time).localeCompare(String(b.time)));
+ content.innerHTML=cards()+`<div class="grid"><section class="panel"><div class="panel-head"><h2>مواعيد اليوم</h2><button class="btn" onclick="go('appointments')">إضافة موعد</button></div>${apps.map(a=>`<div class="row"><b>${esc(a.time)}</b><div class="grow"><b>${esc(a.patient)}</b><small>${esc(a.type||"جلسة علاج طبيعي")}</small></div><span class="tag">${esc(a.status||"قيد الانتظار")}</span></div>`).join("")||'<div class="empty">لا توجد مواعيد اليوم</div>'}</section><section class="panel"><div class="panel-head"><h2>اختصارات سريعة</h2></div><div class="quick"><button onclick="go('patients')"><span>👥</span><b>إدارة المرضى</b></button><button onclick="go('appointments')"><span>▣</span><b>حجز موعد</b></button><button onclick="go('sessions')"><span>✚</span><b>تسجيل جلسة</b></button><button onclick="go('revenue')"><span>↗</span><b>الإيرادات</b></button></div></section></div>`;
+}
+function patients(){
+ document.querySelector("#title").textContent="المرضى";
+ document.querySelector("#subtitle").textContent="إضافة ومتابعة ملفات المرضى";
+ content.innerHTML=`<section class="panel"><div class="panel-head"><h2>إضافة مريض</h2></div><form id="patientForm" class="form"><label>اسم المريض<input name="name" required></label><label>رقم الهاتف<input name="phone" required></label><label>العمر<input name="age" type="number"></label><label>التشخيص<input name="diagnosis"></label><label class="full">ملاحظات<textarea name="notes"></textarea></label><div class="full"><button class="btn">حفظ المريض</button></div></form></section><section class="panel"><div class="panel-head"><h2>قائمة المرضى (${state.patients.length})</h2><input id="search" class="form input" placeholder="بحث"></div>${state.patients.map((p,i)=>`<div class="row"><div class="grow"><b>${esc(p.name)}</b><small>${esc(p.phone)} — ${esc(p.diagnosis||"بدون تشخيص")}</small></div>${current.role==="admin"?`<button class="btn red" onclick="deletePatient(${i})">حذف</button>`:""}</div>`).join("")||'<div class="empty">لا يوجد مرضى مسجلين</div>'}</section>`;
+ document.querySelector("#patientForm").onsubmit=e=>{e.preventDefault();let p=Object.fromEntries(new FormData(e.target));p.id=Date.now();state.patients.push(p);save()};
+}
+function deletePatient(i){if(current.role!=="admin")return;if(confirm("حذف المريض نهائيًا؟")){state.patients.splice(i,1);save()}}
+function appointments(){
+ document.querySelector("#title").textContent="المواعيد";
+ document.querySelector("#subtitle").textContent="حجز ومتابعة المواعيد";
+ content.innerHTML=`<section class="panel"><div class="panel-head"><h2>حجز موعد</h2></div><form id="appointmentForm" class="form"><label>المريض<select name="patient" required>${state.patients.map(p=>`<option>${esc(p.name)}</option>`).join("")||'<option value="">أضف مريضًا أولًا</option>'}</select></label><label>الأخصائي<select name="specialist">${state.specialists.map(s=>`<option>${esc(s.name)}</option>`).join("")}</select></label><label>النوع<select name="type"><option>جلسة علاج طبيعي</option><option>كشف أولي</option><option>متابعة</option><option>شوك ويف</option></select></label><label>التاريخ<input name="date" type="date" value="${today()}" required></label><label>الوقت<input name="time" type="time" required></label><div class="full"><button class="btn">حفظ الموعد</button></div></form></section><section class="panel"><div class="panel-head"><h2>المواعيد</h2></div><div style="overflow:auto"><table class="table"><thead><tr><th>التاريخ</th><th>الوقت</th><th>المريض</th><th>الأخصائي</th><th>النوع</th><th>الحالة</th><th></th></tr></thead><tbody>${state.appointments.map((a,i)=>`<tr><td>${esc(a.date)}</td><td>${esc(a.time)}</td><td>${esc(a.patient)}</td><td>${esc(a.specialist)}</td><td>${esc(a.type)}</td><td><span class="tag">${esc(a.status||"قيد الانتظار")}</span></td><td><button class="btn gray" onclick="completeAppointment(${i})">إكمال</button></td></tr>`).join("")||'<tr><td colspan="7" class="empty">لا توجد مواعيد</td></tr>'}</tbody></table></div></section>`;
+ document.querySelector("#appointmentForm").onsubmit=e=>{e.preventDefault();let a=Object.fromEntries(new FormData(e.target));a.id=Date.now();a.status="قيد الانتظار";state.appointments.push(a);save()};
+}
+function completeAppointment(i){let a=state.appointments[i];a.status="الجلسة مكتملة";let n=state.sessions.filter(s=>s.patient===a.patient).length;state.sessions.push({id:Date.now(),patient:a.patient,date:a.date,type:a.type,number:n+1,status:"مكتملة",notes:"تم تسجيلها من صفحة المواعيد"});save()}
+function sessions(){
+ document.querySelector("#title").textContent="الجلسات";
+ document.querySelector("#subtitle").textContent="تسجيل الجلسات ومتابعة التطور";
+ content.innerHTML=`<section class="panel"><div class="panel-head"><h2>تسجيل جلسة</h2></div><form id="sessionForm" class="form"><label>المريض<select name="patient" required>${state.patients.map(p=>`<option>${esc(p.name)}</option>`).join("")}</select></label><label>النوع<select name="type"><option>علاج طبيعي</option><option>شوك ويف</option><option>جلسة متابعة</option></select></label><label>التاريخ<input name="date" type="date" value="${today()}" required></label><label>الحالة<select name="status"><option>مكتملة</option><option>غير مكتملة</option></select></label><label class="full">ملاحظات<textarea name="notes"></textarea></label><div class="full"><button class="btn">حفظ الجلسة</button></div></form></section><section class="panel"><div class="panel-head"><h2>سجل الجلسات</h2></div><div style="overflow:auto"><table class="table"><thead><tr><th>التاريخ</th><th>المريض</th><th>النوع</th><th>الحالة</th><th>ملاحظات</th></tr></thead><tbody>${state.sessions.map(s=>`<tr><td>${esc(s.date)}</td><td>${esc(s.patient)}</td><td>${esc(s.type)}</td><td><span class="tag">${esc(s.status)}</span></td><td>${esc(s.notes||"—")}</td></tr>`).join("")||'<tr><td colspan="5" class="empty">لا توجد جلسات</td></tr>'}</tbody></table></div></section>`;
+ document.querySelector("#sessionForm").onsubmit=e=>{e.preventDefault();let s=Object.fromEntries(new FormData(e.target));s.id=Date.now();s.number=state.sessions.filter(x=>x.patient===s.patient).length+1;state.sessions.push(s);save()};
+}
+function revenue(){
+ if(current.role==="specialist")return go("sessions");
+ document.querySelector("#title").textContent="الإيرادات";
+ document.querySelector("#subtitle").textContent="تسجيل الإيرادات ومتابعة المبالغ";
+ content.innerHTML=`<section class="cards"><div class="card"><small>إجمالي الإيرادات</small><span class="num">${state.revenues.reduce((n,x)=>n+Number(x.amount||0),0).toLocaleString("ar-EG")} ج.م</span></div></section><section class="panel"><form id="revenueForm" class="form"><label>المريض<select name="patient" required>${state.patients.map(p=>`<option>${esc(p.name)}</option>`).join("")}</select></label><label>المبلغ<input name="amount" type="number" min="1" required></label><label>التاريخ<input name="date" type="date" value="${today()}" required></label><label>طريقة الدفع<select name="method"><option>نقدي</option><option>بطاقة</option><option>تحويل بنكي</option></select></label><div class="full"><button class="btn">حفظ الإيراد</button></div></form></section>`;
+ document.querySelector("#revenueForm").onsubmit=e=>{e.preventDefault();let r=Object.fromEntries(new FormData(e.target));r.amount=Number(r.amount);r.id=Date.now();state.revenues.push(r);save()};
+}
+function expenses(){
+ if(current.role!=="admin")return go("home");
+ document.querySelector("#title").textContent="المصروفات";
+ document.querySelector("#subtitle").textContent="إدارة مصروفات العيادة";
+ content.innerHTML=`<section class="cards"><div class="card"><small>إجمالي المصروفات</small><span class="num">${state.expenses.reduce((n,x)=>n+Number(x.amount||0),0).toLocaleString("ar-EG")} ج.م</span></div></section><section class="panel"><form id="expenseForm" class="form"><label>البند<input name="category" required></label><label>المبلغ<input name="amount" type="number" min="1" required></label><label>التاريخ<input name="date" type="date" value="${today()}" required></label><label>ملاحظات<input name="notes"></label><div class="full"><button class="btn">حفظ المصروف</button></div></form></section>`;
+ document.querySelector("#expenseForm").onsubmit=e=>{e.preventDefault();let x=Object.fromEntries(new FormData(e.target));x.amount=Number(x.amount);x.id=Date.now();state.expenses.push(x);save()};
+}
+const content=document.querySelector("#content");
+function go(p){page=p;document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x.dataset.page===p));render()}
+function render(){if(page==="home")home();if(page==="patients")patients();if(page==="appointments")appointments();if(page==="sessions")sessions();if(page==="revenue")revenue();if(page==="expenses")expenses()}
+document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>go(b.dataset.page));
+let saved=sessionStorage.getItem("motioncare-user");if(saved){try{current=JSON.parse(saved);document.querySelector("#lock").classList.add("hidden");document.querySelector("#currentName").textContent=current.name||current.username;document.querySelector("#currentRole").textContent=current.role==="admin"?" — إدارة":current.role==="specialist"?" — أخصائي":" — استقبال"}catch(e){}}syncServer();
+setInterval(syncServer,5000);
+</script>
+</body>
+</html>
